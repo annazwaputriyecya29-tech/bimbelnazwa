@@ -5,6 +5,12 @@
 
     RewriteEngine On
 
+    # Keep login and session traffic on HTTPS for the production domain.
+    RewriteCond %{HTTP_HOST} ^(www\.)?bimbelnazwa\.my\.id$ [NC]
+    RewriteCond %{HTTPS} !=on
+    RewriteCond %{HTTP:X-Forwarded-Proto} !https [NC]
+    RewriteRule ^ https://bimbelnazwa.my.id%{REQUEST_URI} [R=301,L]
+
     # Handle Authorization Header
     RewriteCond %{HTTP:Authorization} .
     RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]

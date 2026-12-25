@@ -26,7 +26,7 @@ Fitur-fitur tersebut sudah tersedia sebagai CRUD dasar. Belum seluruhnya terinte
 | Pengujian | PHPUnit dan Laravel Test |
 | Frontend aset | Vite dan Tailwind CSS |
 | Perlindungan form | CSRF Laravel |
-| Autentikasi | Session dan `Illuminate\Support\Facades\Auth` |
+| Autentikasi | Session file secara default dan `Illuminate\Support\Facades\Auth` |
 
 Database default menggunakan `database/database.sqlite`. Konfigurasi dapat diganti melalui `.env`.
 
@@ -652,6 +652,8 @@ Seeder:
 php artisan db:seed
 ```
 
+Untuk hosting produksi, pasang `APP_KEY`, matikan `APP_DEBUG`, isi `APP_URL` dan database yang benar, pastikan direktori sesi dapat ditulis, lalu jalankan `php artisan migrate --force`. Jangan gunakan akun contoh seeder di produksi. Lihat [panduan autentikasi](./modules/autentikasi.md) untuk checklist login dan sesi.
+
 Pengujian:
 
 ```bash
@@ -669,6 +671,7 @@ composer run dev
 - Semua route administrasi wajib tetap berada dalam middleware `auth`.
 - Gunakan rate limiting pada endpoint login.
 - Lindungi form dengan CSRF.
+- HTTPS wajib digunakan pada domain produksi, termasuk halaman login dan sesi.
 - Jangan menyimpan password dalam teks biasa.
 - Sesi harus diregenerasi setelah login.
 - Batasi akses ekspor atau laporan pada implementasi yang akan datang.

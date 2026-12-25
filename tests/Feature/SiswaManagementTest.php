@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\Siswa;
+use App\Models\User;
 use Database\Seeders\SiswaSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
@@ -10,6 +11,13 @@ use Tests\TestCase;
 class SiswaManagementTest extends TestCase
 {
     use RefreshDatabase;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        $this->actingAs(User::factory()->create());
+    }
 
     public function test_it_can_create_update_and_delete_a_student(): void
     {
