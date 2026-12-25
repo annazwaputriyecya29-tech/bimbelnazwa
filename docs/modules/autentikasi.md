@@ -18,7 +18,7 @@ Tidak ada halaman pendaftaran atau pembuatan akun. Akun harus diprovisikan melal
 ### Checklist konfigurasi hosting
 
 - Atur `APP_KEY` pada environment hosting dengan menjalankan `php artisan key:generate` sekali pada instalasi tersebut. Jangan menyalin key dari instalasi lain atau menggantinya saat aplikasi sudah menyimpan sesi/data terenkripsi.
-- Atur `APP_ENV=production`, `APP_DEBUG=false`, `APP_URL=https://bimbelnazwa.my.id`, serta kredensial database produksi yang valid. URL generator Laravel memaksa scheme HTTPS ketika aplikasi berjalan di produksi atau `APP_URL` sudah menggunakan HTTPS.
+- Atur `APP_ENV=production`, `APP_DEBUG=false`, `APP_URL=https://bimbelnazwa.my.id`, serta kredensial database produksi yang valid. URL generator Laravel memaksa scheme HTTPS di production; lingkungan development tetap mengikuti scheme lokal.
 - Domain produksi `bimbelnazwa.my.id` dialihkan dari HTTP ke HTTPS oleh `public/.htaccess`; pastikan SSL domain aktif pada hosting. Buka `https://bimbelnazwa.my.id/login`.
 - Jalankan `php artisan migrate --force` terhadap database produksi yang benar. Tabel `users` wajib tersedia dan berisi akun yang memang akan digunakan untuk login.
 - Driver sesi default aplikasi adalah `file`; pastikan `storage/framework/sessions` dapat ditulis oleh PHP. Jika hosting menggunakan `SESSION_DRIVER=database`, migrasikan tabel `sessions` juga.

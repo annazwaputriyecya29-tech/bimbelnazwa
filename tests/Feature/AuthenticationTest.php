@@ -18,16 +18,6 @@ class AuthenticationTest extends TestCase
             ->assertSee(route('login.process'), false);
     }
 
-    public function test_login_form_uses_https_when_the_app_is_configured_for_https(): void
-    {
-        $this->withServerVariables([
-            'HTTPS' => 'off',
-            'SERVER_PORT' => 80,
-        ])->get('/login')
-            ->assertOk()
-            ->assertSee('action="https://bimbelnazwa.my.id/login"', false);
-    }
-
     public function test_valid_credentials_authenticate_the_user(): void
     {
         $user = User::factory()->create();
